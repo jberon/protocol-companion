@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  /* Clinical Modern Theme - Clean, Trustworthy, Professional */
+  /* Base: White/Slate */
+  --background: 210 40% 98%; /* Very light blue-grey tint */
+  --foreground: 215 25% 27%; /* Soft dark slate */
+
+  /* Cards: White with subtle depth */
+  --card: 0 0% 100%;
+  --card-foreground: 215 25% 27%;
+
+  /* Popovers */
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 25% 27%;
+
+  /* Primary: Deep Teal (Trust, Medical) */
+  --primary: 176 61% 19%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Soft Slate Blue */
+  --secondary: 210 20% 90%;
+  --secondary-foreground: 215 25% 27%;
+
+  /* Muted: Grayish Blue */
+  --muted: 210 20% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  /* Accent: Bright Teal for highlights */
+  --accent: 176 40% 94%; /* Very light teal background */
+  --accent-foreground: 176 61% 19%;
+
+  /* Destructive: Soft Red */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  /* Borders & Inputs */
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 176 61% 19%; /* Focus ring matches primary */
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Charts for Risk Levels */
+  --chart-1: 176 61% 35%; /* Teal */
+  --chart-2: 210 60% 50%; /* Blue */
+  --chart-3: 35 90% 60%;  /* Warning Orange */
+  --chart-4: 0 84% 60%;   /* Danger Red */
+  --chart-5: 280 50% 60%; /* Purple */
+
+  /* Sidebar */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 215 25% 27%;
+  --sidebar-primary: 176 61% 19%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 176 40% 94%;
+  --sidebar-accent-foreground: 176 61% 19%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-ring: 176 61% 19%;
+}
+
+.dark {
+  /* Dark Mode - Deep Blue/Slate */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
+
+  --primary: 176 61% 45%; /* Brighter Teal */
+  --primary-foreground: 222 47% 11%;
+
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 176 61% 45%;
+  
+  --chart-1: 176 61% 45%;
+  --chart-2: 210 60% 60%;
+  --chart-3: 35 90% 60%;
+  --chart-4: 0 84% 70%;
+  --chart-5: 280 50% 70%;
+
+  --sidebar: 222 47% 10%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 176 61% 45%;
+  --sidebar-primary-foreground: 222 47% 11%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-ring: 176 61% 45%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+}

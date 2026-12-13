@@ -31,6 +31,8 @@ An IVF cycle involves dozens of injections, monitoring visits, and instructions 
 | **Nurse** | A dashboard of every active cycle, sorted by risk. Adherence history, symptom trends, and messages for each patient, plus one-click translation for patient messages. |
 | **Admin** | A protocol builder with versioned templates, escalation rules, staff management, and clinic-wide adherence reports. |
 
+The project started as a short brief to an AI coding agent. You can read it word for word in [`docs/original-brief.md`](docs/original-brief.md).
+
 ## Features
 
 - **Protocol builder with versioning.** Draft a protocol (for example Antagonist, Long Lupron, or Frozen Embryo Transfer) and publish it as an immutable version. Cycles always point to the exact version a patient started on, so later edits never change an active treatment.

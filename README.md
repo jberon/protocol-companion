@@ -13,7 +13,7 @@ Protocol Companion is a multi-tenant web app for fertility clinics. Clinics buil
 ![Express](https://img.shields.io/badge/Express-API-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Drizzle_ORM-4169E1?logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 <img src="docs/screenshots/login.jpg" alt="Protocol Companion sign-in screen with patient, nurse, and admin demo access" width="820" />
 
@@ -222,4 +222,4 @@ Issues and pull requests are welcome. Please run `npm run check` before opening 
 
 ## License
 
-[MIT](https://opensource.org/licenses/MIT)
+[MIT](LICENSE)

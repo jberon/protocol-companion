@@ -17,7 +17,9 @@ Protocol Companion is a multi-tenant web app for fertility clinics. Clinics buil
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-<img src="docs/screenshots/login.jpg" alt="Protocol Companion sign-in screen with patient, nurse, and admin demo access" width="820" />
+<img src="docs/images/walkthrough.gif" alt="Walkthrough of the live demo: the sign-in screen with patient, nurse and admin demo access, the patient's daily medications and symptom log, the nurse's risk-ranked dashboard and patient detail, and the admin's protocol templates and builder" width="820" />
+
+<sub>A 23-second walkthrough of the live demo, captured screen by screen.</sub>
 
 </div>
 

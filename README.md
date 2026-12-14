@@ -58,6 +58,15 @@ The project started as a short brief to an AI coding agent. You can read it word
 - **English and Spanish interface.** Switch languages from the globe icon.
 - **Multi-tenant by design.** Every query is scoped to the user's clinic, so clinics never see each other's data.
 
+## How this was built
+
+I'm an AI product leader, not a software engineer. I wrote the brief and made the product calls, and AI coding agents wrote the code on Replit. Claude helped prepare the repository for publishing.
+
+- **The brief.** [`docs/original-brief.md`](docs/original-brief.md) is the brief I gave the agent, word for word.
+- **The product calls.** Each role sees only what it needs: patients get today's checklist, nurses get every active cycle sorted by risk, and admins get the protocol builder. Demo dates move with the calendar, so a visitor always lands in an active cycle.
+- **No claims it hasn't earned.** The sign-in page used to show HIPAA and SOC 2 badges. I had them taken off, because nothing here has been audited. [Security and compliance](#security-and-compliance) says what it does and doesn't do.
+- **Not done yet:** automated tests.
+
 ## Quick start
 
 ### Requirements

@@ -163,17 +163,6 @@ export default function LoginPage() {
                 The integrated platform for IVF clinics to manage protocols, monitor adherence, and guide patients through every step.
               </p>
             </div>
-
-            <div className="flex items-center gap-4 text-sm font-medium text-slate-500">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                Clinic-isolated data
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                Role-based access
-              </div>
-            </div>
           </motion.div>
         </div>
 

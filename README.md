@@ -8,6 +8,8 @@
 
 Protocol Companion is a multi-tenant web app for fertility clinics. Clinics build treatment protocols once, turn them into day-by-day schedules for each patient, and see who is falling behind before it becomes a problem.
 
+**Try it:** [the live app](https://protocol-companion.replit.app). Pick Patient, Nurse or Admin under Quick Demo Access.
+
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Express](https://img.shields.io/badge/Express-API-000000?logo=express&logoColor=white)

@@ -8,31 +8,27 @@ import type {
 
 const API_BASE = "/api";
 
-function getAuthHeaders(): Record<string, string> {
-  const stored = localStorage.getItem('auth_user');
-  if (!stored) return {};
-  
-  try {
-    const user = JSON.parse(stored);
-    return {
-      'X-User-ID': user.id,
-      'X-Clinic-ID': user.clinicId,
-      'X-User-Role': user.role,
-    };
-  } catch {
-    return {};
-  }
+/** Ends the server session and forgets the signed-in user in this browser. */
+export async function logout(): Promise<void> {
+  localStorage.removeItem('auth_user');
+  await fetch(`${API_BASE}/auth/logout`, { method: "POST" }).catch(() => {});
 }
 
+// The session cookie set at login identifies the user; the browser sends it by itself.
 async function fetchAPI<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${endpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...getAuthHeaders(),
       ...options?.headers,
     },
   });
+
+  if (response.status === 401) {
+    // Session expired or missing: back to the sign-in page.
+    localStorage.removeItem('auth_user');
+    if (window.location.pathname !== '/') window.location.href = '/';
+  }
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ error: response.statusText }));

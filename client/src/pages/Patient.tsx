@@ -28,6 +28,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { usePatientCycles, useCycleSchedule, useUpdateScheduleItemStatus, useCreateSymptomLog } from "@/lib/queries";
+import { logout } from "@/lib/api";
 import logoImg from '@assets/generated_images/minimalist_medical_logo_with_abstract_dna_helix.png';
 
 interface AuthUser {
@@ -144,8 +145,8 @@ export default function PatientDashboard() {
     );
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('auth_user');
+  const handleLogout = async () => {
+    await logout();
     setLocation('/');
   };
 

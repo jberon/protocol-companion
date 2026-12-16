@@ -1,5 +1,5 @@
 import { sql, relations } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, integer, boolean, jsonb, pgEnum } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, integer, boolean, jsonb, json, index, pgEnum } from "drizzle-orm/pg-core";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -152,6 +152,18 @@ export const scripts = pgTable("scripts", {
   category: text("category"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+// Sign-in sessions, written by express-session (connect-pg-simple). Listed here
+// so `db:push` keeps the table; server/index.ts also creates it at startup.
+export const sessions = pgTable(
+  "session",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: json("sess").notNull(),
+    expire: timestamp("expire", { precision: 6 }).notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
 
 // Relations
 export const clinicsRelations = relations(clinics, ({ many }) => ({

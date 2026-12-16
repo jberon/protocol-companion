@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useNurseDashboard } from "@/lib/queries";
+import { logout } from "@/lib/api";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import logoImg from '@assets/generated_images/minimalist_medical_logo_with_abstract_dna_helix.png';
 
@@ -64,8 +65,8 @@ export default function NurseDashboard() {
     return { label: 'Low Risk', variant: 'outline' as const };
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('auth_user');
+  const handleLogout = async () => {
+    await logout();
     setLocation('/');
   };
 

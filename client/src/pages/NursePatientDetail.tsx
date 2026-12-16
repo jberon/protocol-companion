@@ -108,17 +108,9 @@ export default function NursePatientDetail() {
     
     setIsTranslating(true);
     try {
-      const storedUser = localStorage.getItem('user');
-      const userData = storedUser ? JSON.parse(storedUser) : null;
-      
       const response = await fetch('/api/translate', {
         method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'X-User-ID': userData?.id || '',
-          'X-Clinic-ID': userData?.clinicId || '',
-          'X-User-Role': userData?.role || '',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: messageText, targetLanguage: 'Spanish' }),
       });
       

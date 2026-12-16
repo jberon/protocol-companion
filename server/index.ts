@@ -2,8 +2,19 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { randomBytes } from "crypto";
+import session from "express-session";
+import connectPgSimple from "connect-pg-simple";
 import { ensureDemoData } from "./ensureDemoData";
 import { refreshDemoDates, scheduleDemoDateRefresh } from "./demoDates";
+import { pool } from "./db";
+import { storage } from "./storage";
+
+declare module "express-session" {
+  interface SessionData {
+    userId: string;
+  }
+}
 
 const app = express();
 const httpServer = createServer(app);
@@ -35,21 +46,37 @@ export function log(message: string, source = "express") {
   console.log(`${formattedTime} [${source}] ${message}`);
 }
 
-app.use((req: any, res, next) => {
-  if (req.path.startsWith("/api")) {
-    const userId = req.headers['x-user-id'];
-    const clinicId = req.headers['x-clinic-id'];
-    const role = req.headers['x-user-role'];
-    
-    if (userId && clinicId) {
-      req.user = {
-        id: userId,
-        clinicId: clinicId,
-        role: role || 'patient'
-      };
-    }
+// Who is signed in comes only from the signed session cookie set at login,
+// never from anything the browser sends about itself.
+app.set("trust proxy", 1);
+if (!process.env.SESSION_SECRET) {
+  log("SESSION_SECRET is not set; using a random one, so sign-ins end when the server restarts", "auth");
+}
+const PgStore = connectPgSimple(session);
+app.use(
+  session({
+    store: new PgStore({ pool }),
+    secret: process.env.SESSION_SECRET || randomBytes(32).toString("hex"),
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    },
+  }),
+);
+
+app.use(async (req: any, _res, next) => {
+  if (!req.path.startsWith("/api") || !req.session.userId) return next();
+  try {
+    const user = await storage.getUser(req.session.userId);
+    if (user) req.user = { id: user.id, clinicId: user.clinicId, role: user.role };
+    next();
+  } catch (error) {
+    next(error);
   }
-  next();
 });
 
 app.use((req, res, next) => {
@@ -79,6 +106,16 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // connect-pg-simple's own createTableIfMissing reads a .sql file that the
+  // server bundle doesn't ship, so create its table here.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS "session" (
+      "sid" varchar NOT NULL PRIMARY KEY,
+      "sess" json NOT NULL,
+      "expire" timestamp(6) NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS "IDX_session_expire" ON "session" ("expire");
+  `);
   await ensureDemoData();
   await refreshDemoDates();
   scheduleDemoDateRefresh();

@@ -16,7 +16,6 @@ const openai = new OpenAI({
 
 interface AuthRequest extends Request {
   user?: any;
-  session?: any;
 }
 
 function getParam(param: string | string[]): string {
@@ -42,7 +41,13 @@ export async function registerRoutes(
       if (!valid) {
         return res.status(401).json({ error: "Invalid credentials" });
       }
-      
+
+      // A fresh session id on every sign-in, so an old cookie can't be reused.
+      await new Promise<void>((resolve, reject) =>
+        req.session.regenerate((err) => (err ? reject(err) : resolve())),
+      );
+      req.session.userId = user.id;
+
       // Get patient record if user is a patient
       let patientId = null;
       if (user.role === 'patient') {
@@ -57,6 +62,13 @@ export async function registerRoutes(
       console.error("Login error:", error);
       res.status(500).json({ error: "Login failed" });
     }
+  });
+
+  app.post("/api/auth/logout", (req: Request, res: Response) => {
+    req.session.destroy(() => {
+      res.clearCookie("connect.sid");
+      res.json({ ok: true });
+    });
   });
 
   app.get("/api/auth/me", async (req: AuthRequest, res: Response) => {
@@ -762,17 +774,13 @@ export async function registerRoutes(
   });
 
   // Translation endpoint for nurse messages (requires authentication)
-  app.post("/api/translate", async (req: Request, res: Response) => {
+  app.post("/api/translate", async (req: AuthRequest, res: Response) => {
     try {
-      const userId = getParam(req.headers['x-user-id'] as string || '');
-      const clinicId = getParam(req.headers['x-clinic-id'] as string || '');
-      const userRole = getParam(req.headers['x-user-role'] as string || '');
-      
-      if (!userId || !clinicId) {
+      if (!req.user) {
         return res.status(401).json({ error: "Authentication required" });
       }
-      
-      if (userRole !== 'nurse' && userRole !== 'admin') {
+
+      if (req.user.role !== 'nurse' && req.user.role !== 'admin') {
         return res.status(403).json({ error: "Only nurses and admins can use translation" });
       }
       

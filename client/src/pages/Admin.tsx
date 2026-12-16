@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { useProtocols } from "@/lib/queries";
+import { logout } from "@/lib/api";
 import { format } from 'date-fns';
 import logoImg from '@assets/generated_images/minimalist_medical_logo_with_abstract_dna_helix.png';
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -47,8 +48,8 @@ export default function AdminDashboard() {
 
   const { data: protocols, isLoading } = useProtocols();
 
-  const handleLogout = () => {
-    localStorage.removeItem('auth_user');
+  const handleLogout = async () => {
+    await logout();
     setLocation('/');
   };
 

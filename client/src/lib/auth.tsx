@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import type { User } from '@shared/schema';
+import { logout as endSession } from './api';
 
 interface AuthUser extends Omit<User, 'password'> {
   patientId?: string | null;
@@ -49,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('auth_user');
+    void endSession();
   };
 
   return (
